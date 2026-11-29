@@ -1,5 +1,7 @@
 import { test } from '../../_fixtures/fixtures';
 
+let productId;
+
 /*
 Preconditions:
 1. Send POST request to '/products' endpoint with body
@@ -11,6 +13,16 @@ Test:
 2. Assert that the Success Response code is received
 */
 
-test.beforeEach(async ({}) => {});
+test.beforeEach(async ({ newProductData, productsAPI }) => {
+  const response = await productsAPI.createNewProduct(newProductData);
 
-test('Delete product', async ({}) => {});
+  await productsAPI.assertSuccessResponseCode(response);
+
+  productId = await productsAPI.parseIdFromBody(response);
+});
+
+test('Delete product', async ({ productsAPI }) => {
+  const response = await productsAPI.deleteProduct(productId);
+
+  await productsAPI.assertSuccessResponseCode(response);
+});

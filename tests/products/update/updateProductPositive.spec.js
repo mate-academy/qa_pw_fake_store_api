@@ -16,6 +16,41 @@ Test:
 7. Assert the Response Body contains correct Image 
 */
 
-test.beforeEach(async ({}) => {});
+let productId;
 
-test('Update product with new data', async ({}) => {});
+test.beforeEach(async ({ newProductData, productsAPI }) => {
+  const response = await productsAPI.createNewProduct(newProductData);
+
+  await productsAPI.assertSuccessResponseCode(response);
+
+  productId = await productsAPI.parseIdFromBody(response);
+});
+
+test('Update product with new data', async ({
+  updateProductData,
+  productsAPI,
+}) => {
+  const response = await productsAPI.updateProduct(productId, updateProductData);
+
+  await productsAPI.assertSuccessResponseCode(response);
+  await productsAPI.assertTitleHasCorrectValue(
+    response,
+    updateProductData.title,
+  );
+  await productsAPI.assertPriceHasCorrectValue(
+    response,
+    updateProductData.price,
+  );
+  await productsAPI.assertDescriptionHasCorrectValue(
+    response,
+    updateProductData.description,
+  );
+  await productsAPI.assertCategoryHasCorrectValue(
+    response,
+    updateProductData.category,
+  );
+  await productsAPI.assertImageHasCorrectValue(
+    response,
+    updateProductData.image,
+  );
+});
