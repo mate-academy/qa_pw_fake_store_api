@@ -1,4 +1,4 @@
-import { test as base } from '@playwright/test';
+import { test as base } from './fixturesGeneric';
 import { ProductsAPI } from '../../src/api/endpoints/ProductsAPI';
 import {
   generateNewProductData,
