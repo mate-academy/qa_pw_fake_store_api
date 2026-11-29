@@ -6,9 +6,9 @@ import {
 } from '../../src/common/testData/generateNewProductData';
 
 export const test = base.extend<{
-  productsAPI;
-  newProductData;
-  updateProductData;
+  productsAPI: ProductsAPI;
+  newProductData: ReturnType<typeof generateNewProductData>;
+  updateProductData: ReturnType<typeof generateUpdatedProductData>;
 }>({
   productsAPI: async ({ request }, use) => {
     const client = new ProductsAPI(request);
