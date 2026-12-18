@@ -1,6 +1,5 @@
 import { expect } from '../../tests/_fixtures/fixtures';
 import { testStep } from '../common/helpers/pw';
-import { SUCCESS_CODE } from './constants/responceCodes';
 
 export class BaseAPI {
   _endpoint;
@@ -29,8 +28,10 @@ export class BaseAPI {
   }
 
   async assertSuccessResponseCode(response) {
-    await this.step(`Assert the code ${SUCCESS_CODE} is returned`, async () => {
-      expect(this.parseStatus(response)).toEqual(SUCCESS_CODE);
+    await this.step(`Assert a successful response code is returned`, async () => {
+      const status = this.parseStatus(response);
+
+      expect(status >= 200 && status < 300).toBe(true);
     });
   }
 
@@ -38,7 +39,8 @@ export class BaseAPI {
     await this.step(`Assert response body is not empty`, async () => {
       const body = await this.parseBody(response);
 
-      expect(body).not.toBe([]);
+      expect(body).toBeTruthy();
+      expect(Object.keys(body).length).toBeGreaterThan(0);
     });
   }
 

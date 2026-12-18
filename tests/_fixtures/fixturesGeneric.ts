@@ -22,8 +22,9 @@ export const test = base.extend<
   ],
   infoTestLog: [
     async ({ logger }, use, testInfo) => {
-      const indexOfTestSubfolderStart = testInfo.file.indexOf('/tests') + 7;
-      const fileName = testInfo.file.substring(indexOfTestSubfolderStart);
+      const normalizedFileName = testInfo.file.replaceAll('\\', '/');
+      const indexOfTestSubfolderStart = normalizedFileName.indexOf('/tests') + 7;
+      const fileName = normalizedFileName.substring(indexOfTestSubfolderStart);
 
       logger.info(`Test started: ${fileName}`);
 
