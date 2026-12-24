@@ -10,7 +10,16 @@ Test:
 1. Send DELETE request to '/products/{id}' endpoint
 2. Assert that the Success Response code is received
 */
+let productId;
+test.beforeEach(async ({ newProductData, productsApi }) => {
+  const response = await productsApi.createProduct(newProductData);
 
-test.beforeEach(async ({}) => {});
+  await productsApi.assertCreatedSuccessResponseCode(response);
 
-test('Delete product', async ({}) => {});
+  productId = await productsApi.parseIdFromBody(response);
+});
+
+test('Delete product', async ({ productsApi }) => {
+  const response = await productsApi.deleteProduct(productId);
+  await productsApi.assertSuccessResponseCode(response);
+});

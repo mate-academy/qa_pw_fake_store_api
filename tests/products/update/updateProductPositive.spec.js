@@ -15,7 +15,28 @@ Test:
 6. Assert the Response Body contains correct Category 
 7. Assert the Response Body contains correct Image 
 */
+let productId;
 
-test.beforeEach(async ({}) => {});
+test.beforeEach(async ({ newProductData, productsApi }) => {
+  const response = await productsApi.createProduct(newProductData);
 
-test('Update product with new data', async ({}) => {});
+  await productsApi.assertCreatedSuccessResponseCode(response);
+
+  productId = await productsApi.parseIdFromBody(response);
+});
+
+test('Update product with new data', async ({
+  updateProductData,
+  productsApi,
+}) => {
+  const response = await productsApi.updateProduct(
+    productId,
+    updateProductData,
+  );
+  await productsApi.assertSuccessResponseCode(response);
+  await productsApi.assertTitle(response, updateProductData.title);
+  await productsApi.assertPrice(response, updateProductData.price);
+  await productsApi.assertDescription(response, updateProductData.description);
+  await productsApi.assertCategory(response, updateProductData.category);
+  await productsApi.assertImageIsValidURL(response, updateProductData.image);
+});
