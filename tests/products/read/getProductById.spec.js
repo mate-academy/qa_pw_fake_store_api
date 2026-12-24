@@ -12,4 +12,6 @@ test('Read product information', async ({ productsApi }) => {
 
   const response = await productsApi.getProduct(productId);
   await productsApi.assertSuccessResponseCode(response);
+
+  await productsApi.assertBodyHasId(response);
 });

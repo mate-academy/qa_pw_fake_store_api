@@ -86,6 +86,7 @@ export class ProductsAPI extends BaseAPI {
     await this.step('Assert Product image is a valid URL', async () => {
       const body = await this.parseBody(response);
       expect(body.image).toBe(imageUrl);
+      expect(body.image).toMatch(/^https?:\/\/\S+$/);
     });
   }
 }

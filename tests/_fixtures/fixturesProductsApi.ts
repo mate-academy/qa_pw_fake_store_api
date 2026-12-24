@@ -1,11 +1,13 @@
-import { test as base } from '@playwright/test';
+import { test as base } from './fixturesGeneric';
 import { ProductsAPI } from '../../src/api/endpoints/ProductsAPI';
 import { generateNewProductData } from '../../src/common/testData/generateNewProductData';
 
+type ProductsData = ReturnType<typeof generateNewProductData>;
+
 type ProductAPI = {
   productsApi: ProductsAPI;
-  newProductData: generateNewProductData;
-  updateProductData: generateNewProductData;
+  newProductData: ProductsData;
+  updateProductData: ProductsData;
 };
 
 export const test = base.extend<ProductAPI>({

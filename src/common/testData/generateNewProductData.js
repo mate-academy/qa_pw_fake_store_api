@@ -9,8 +9,8 @@ export function generateNewProductData(logger = null) {
 
   const product = {
     title: productTitle,
-    description: productPrice,
-    price: productDescription,
+    price: productPrice,
+    description: productDescription,
     category: productCategory,
     image: productImage,
   };
