@@ -3,7 +3,7 @@ import { faker } from '@faker-js/faker';
 export function generateNewProductData(logger = null) {
   const productTitle = faker.commerce.productName();
   const productDescription = faker.commerce.productDescription();
-  const productPrice = faker.commerce.price();
+  const productPrice = parseFloat(faker.commerce.price());
   const productCategory = faker.commerce.productMaterial();
   const productImage = faker.image.url();
 
