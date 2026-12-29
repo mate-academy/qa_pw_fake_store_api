@@ -1,4 +1,6 @@
 import { test } from '../../_fixtures/fixtures';
+import { BODY_PRODUCT } from '../../../src/api/constants/bodyProduct';
+import { CREATED_CODE, SUCCESS_CODE } from '../../../src/api/constants/responceCodes';
 
 /*
 Preconditions:
@@ -10,7 +12,18 @@ Test:
 1. Send DELETE request to '/products/{id}' endpoint
 2. Assert that the Success Response code is received
 */
+let productId;
 
-test.beforeEach(async ({}) => {});
+test.beforeEach(async ({ productsApi }) => {
+  const response = await productsApi.createNewProducts(BODY_PRODUCT);
 
-test('Delete product', async ({}) => {});
+  await productsApi.assertSuccessResponseCode(response, CREATED_CODE);
+
+  productId = await productsApi.parseIdFromBody(response);
+});
+
+test('Delete product', async ({ productsApi }) => {
+  const response = await productsApi.deleteProduct(productId);
+
+  await productsApi.assertSuccessResponseCode(response, SUCCESS_CODE);
+});

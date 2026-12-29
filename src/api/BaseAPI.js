@@ -28,9 +28,9 @@ export class BaseAPI {
     return body.id;
   }
 
-  async assertSuccessResponseCode(response) {
-    await this.step(`Assert the code ${SUCCESS_CODE} is returned`, async () => {
-      expect(this.parseStatus(response)).toEqual(SUCCESS_CODE);
+  async assertSuccessResponseCode(response, expectedCode) {
+    await this.step(`Assert the code ${expectedCode} is returned`, async () => {
+      expect(this.parseStatus(response)).toEqual(expectedCode);
     });
   }
 
@@ -38,7 +38,8 @@ export class BaseAPI {
     await this.step(`Assert response body is not empty`, async () => {
       const body = await this.parseBody(response);
 
-      expect(body).not.toBe([]);
+      expect(Array.isArray(body)).toBe(true);
+      expect(body.length).toBeGreaterThan(0);
     });
   }
 
